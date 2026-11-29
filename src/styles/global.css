@@ -152,24 +152,20 @@ select {
   text-decoration: none;
 }
 
-.main-nav a::after {
+.nav-indicator {
   position: absolute;
   right: 12px;
   bottom: -14px;
   left: 12px;
   height: 2px;
   background: var(--accent);
-  content: "";
-  opacity: 0;
+  /* Named so the underline glides between tabs during page transitions. */
+  view-transition-name: nav-indicator;
 }
 
 .main-nav a[aria-current="page"] {
   color: var(--ink);
   font-weight: 600;
-}
-
-.main-nav a[aria-current="page"]::after {
-  opacity: 1;
 }
 
 main {
@@ -1234,7 +1230,7 @@ a.project-preview:hover {
     padding: 8px 10px;
   }
 
-  .main-nav a::after {
+  .nav-indicator {
     right: 10px;
     bottom: -8px;
     left: 10px;
@@ -1306,6 +1302,52 @@ a.project-preview:hover {
     align-items: flex-start;
     flex-direction: column;
     gap: 4px;
+  }
+}
+
+/* Page transitions: native cross-document view transitions, no client router.
+   The header stays put, the nav underline glides to the new tab, and the page
+   body fades out and rises in. Browsers without support navigate as before. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(*) {
+  animation-duration: 360ms;
+  animation-timing-function: var(--ease);
+}
+
+::view-transition-old(root) {
+  animation: page-out 180ms ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 420ms var(--ease) 60ms both;
+}
+
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+  animation-duration: 200ms;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
 }
 

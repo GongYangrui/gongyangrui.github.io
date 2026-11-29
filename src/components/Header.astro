@@ -12,6 +12,11 @@ const t = ui[lang];
 const homePath = localePath(lang);
 const projectsPath = localePath(lang, "/projects/");
 const writingPath = localePath(lang, "/writing/");
+const links = [
+  { href: homePath, label: t.home },
+  { href: projectsPath, label: t.projects },
+  { href: writingPath, label: t.writing },
+];
 
 function isCurrent(path: string) {
   if (path === homePath) return currentPath === homePath;
@@ -22,8 +27,14 @@ function isCurrent(path: string) {
 <header class="site-header">
   <a class="site-name" href={homePath}>Yangrui Gong</a>
   <nav class="main-nav" aria-label={lang === "zh" ? "主导航" : "Main navigation"}>
-    <a href={homePath} aria-current={isCurrent(homePath) ? "page" : undefined}>{t.home}</a>
-    <a href={projectsPath} aria-current={isCurrent(projectsPath) ? "page" : undefined}>{t.projects}</a>
-    <a href={writingPath} aria-current={isCurrent(writingPath) ? "page" : undefined}>{t.writing}</a>
+    {links.map((link) => {
+      const current = isCurrent(link.href);
+      return (
+        <a href={link.href} aria-current={current ? "page" : undefined}>
+          {link.label}
+          {current && <span class="nav-indicator" aria-hidden="true" />}
+        </a>
+      );
+    })}
   </nav>
 </header>
