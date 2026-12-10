@@ -34,8 +34,8 @@
     "image": {
       "src": "/media/projects/usclocal.jpg",
       "alt": {
-        "en": "USCLocal map around USC with apartment, restaurant and grocery markers, the DPS patrol boundary and a crime heatmap",
-        "zh": "USCLocal 的 USC 周边地图，显示公寓、餐厅、超市标记、DPS 巡逻区边界和治安热力图"
+        "en": "USCLocal about page: the headline \"Built by Trojans, for Trojans\" beside a map of USC with the DPS patrol area and nearby restaurants",
+        "zh": "USCLocal 关于页：标题「由 Trojan 共建，为 Trojan 服务」，旁边是带 DPS 巡逻区和周边餐厅的 USC 地图"
       }
     },
     "order": 1
